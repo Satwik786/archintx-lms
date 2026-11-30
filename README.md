@@ -26,7 +26,9 @@ npm install
 npm run dev
 ```
 
-Seeded logins (change in `.env` before any shared deployment):
+### Local Development Demo Credentials
+
+These accounts are created by the local seed script for development and testing. They are not deployed demo credentials.
 
 | Role | Email | Password |
 |---|---|---|
@@ -106,13 +108,27 @@ python backend/scripts/api_smoke.py http://localhost:8000   # 30-step live stude
 ```
 Results: [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) and [docs/API_SMOKE_RESULTS.txt](docs/API_SMOKE_RESULTS.txt). CI (`.github/workflows/ci.yml`) runs both suites, applies migrations on PostgreSQL, seeds, and runs the live smoke test. Import `docs/openapi.json` into Postman (File, Import) for a ready-made collection.
 
-## Deploying a demo
+## Live Demo
 
-Any container host works (Render, Railway, Fly.io, a VPS):
-1. Create a managed PostgreSQL instance.
-2. Deploy `backend/` (Dockerfile included). Set `ENVIRONMENT=production`, `DATABASE_URL`, `SECRET_KEY`, `CORS_ORIGINS=<frontend URL>`, and `RUN_SEED=true` for the first deploy (then remove it). Migrations run automatically on start.
-3. Deploy `frontend/` as a static site (`npm run build`, publish `dist/`, SPA fallback to `index.html`) with `VITE_API_URL=<backend URL>`, or use the included nginx image behind the same domain.
-4. Open `<backend>/docs` for the Swagger demo.
+The application is deployed on Render.
+
+| Service | URL |
+|---|---|
+| Student & Admin Portal | https://archintx-web-wwr7.onrender.com |
+| Backend API | https://archintx-api-wwr7.onrender.com |
+| Swagger API Documentation | https://archintx-api-wwr7.onrender.com/docs |
+| OpenAPI Specification | https://archintx-api-wwr7.onrender.com/openapi.json |
+
+### Deployment Architecture
+
+- **Frontend:** React + Vite, deployed as a Render static site.
+- **Backend:** FastAPI, deployed as a Docker web service.
+- **Database:** PostgreSQL, hosted on Render.
+- **Authentication:** JWT-based authentication with role-based access control.
+
+The frontend communicates with the backend through the deployed REST API.
+
+**Note:** Render free-tier services may take some time to respond after periods of inactivity.
 
 ## More documentation
 
