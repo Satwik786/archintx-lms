@@ -1,3 +1,4 @@
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEFAULT_SECRET = "change-me-in-production"
@@ -15,6 +16,15 @@ class Settings(BaseSettings):
     seed_admin_password: str = "Admin@123"
     seed_student_email: str = "student@archintx.com"
     seed_student_password: str = "Student@123"
+
+    @field_validator("database_url")
+    @classmethod
+    def _normalize_db_url(cls, v: str) -> str:
+        # Hosts such as Render/Heroku hand out postgres:// or postgresql:// URLs; SQLAlchemy needs a driver.
+        for prefix in ("postgres://", "postgresql://"):
+            if v.startswith(prefix):
+                return "postgresql+psycopg2://" + v[len(prefix):]
+        return v
 
     @property
     def cors_list(self) -> list[str]:

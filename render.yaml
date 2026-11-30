@@ -1,0 +1,47 @@
+databases:
+  - name: archintx-db
+    plan: free
+    databaseName: archintx
+    user: archintx
+
+services:
+  # FastAPI backend (Docker). Runs migrations on start; seeds demo data while RUN_SEED=true.
+  - type: web
+    name: archintx-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: archintx-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false          # set to the frontend URL after the first deploy
+      - key: RUN_SEED
+        value: "true"        # set to "false" after the first successful deploy
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: SEED_STUDENT_PASSWORD
+        sync: false
+
+  # React frontend (static site)
+  - type: web
+    name: archintx-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false          # set to the backend URL, e.g. https://archintx-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
