@@ -1,0 +1,38 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: archintx, POSTGRES_PASSWORD: archintx, POSTGRES_DB: archintx }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U archintx" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg2://archintx:archintx@localhost:5432/archintx
+      SECRET_KEY: ci-only-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - run: alembic upgrade head   # migrations apply cleanly on PostgreSQL
+      - run: python -m app.seed
+      - name: Live API smoke test (student + admin journeys)
+        run: |
+          uvicorn app.main:app --port 8000 &
+          sleep 4
+          python scripts/api_smoke.py http://localhost:8000
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npm test
+      - run: npm run build

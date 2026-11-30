@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-navy: #13355b;
+  --color-ink: #16263a;
+  --color-muted: #536478;
+  --color-brand: #1d6fe8;
+  --color-brand-dark: #1558bd;
+  --color-brand-soft: #e8f0fd;
+  --color-paper: #f5f7fa;
+  --color-line: #d5deea;
+  --color-ok: #17795a;
+  --color-ok-soft: #e3f5ec;
+  --color-warn: #8a5d06;
+  --color-warn-soft: #fdf3dc;
+  --color-bad: #b4352b;
+  --color-bad-soft: #fdeceb;
+}
+
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.8s linear infinite; }
+.lesson-text p { margin-bottom: 1em; line-height: 1.7; white-space: pre-line; max-width: 68ch; }

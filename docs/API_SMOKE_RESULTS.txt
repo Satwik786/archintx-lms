@@ -1,0 +1,32 @@
+PASS  health                                          200
+PASS  admin login                                     200
+PASS  admin: create course                            201
+PASS  admin: add module                               201
+PASS  admin: add lesson 1                             201
+PASS  admin: add lesson 2                             201
+PASS  admin: reorder lesson                           200
+PASS  admin: create quiz                              201
+PASS  admin: add question                             201
+PASS  admin: add true/false question                  201
+PASS  admin: publish quiz                             200
+PASS  validation error is field-level (422)           422
+PASS  student: register                               201
+PASS  student: duplicate email rejected (409)         409
+PASS  student: browse catalogue                       200
+PASS  student: lesson blocked before enrolling (403)  403
+PASS  student: enroll                                 201
+PASS  student: read lesson                            200
+PASS  student: complete lesson                        200
+PASS  student: open quiz (answers hidden)             200
+PASS  student: submit quiz                            201
+PASS  student: view result                            200
+PASS  student: progress                               200
+PASS  no token -> 401                                 401
+PASS  student cannot reach admin API (403)            403
+PASS  student cannot create course (403)              403
+PASS  admin: analytics                                200
+PASS  admin: student activity                         200
+PASS  admin: course report                            200
+PASS  admin: cleanup (delete course)                  204
+
+30/30 steps passed against http://localhost:8000/api

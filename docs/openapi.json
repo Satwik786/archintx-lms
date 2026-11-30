@@ -1,0 +1,4583 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "ArchintX LearnX API",
+        "description": "REST API for the ArchintX learning management portal. Use **Authorize** with a student or admin account.",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/auth/register": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Create a student account",
+                "operationId": "register_api_auth_register_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterIn"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/login": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Authenticate and receive a JWT",
+                "operationId": "login_api_auth_login_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginIn"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/token": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "OAuth2 form login (used by Swagger 'Authorize')",
+                "operationId": "token_form_api_auth_token_post",
+                "requestBody": {
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Body_token_form_api_auth_token_post"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/me": {
+            "get": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Me",
+                "operationId": "me_api_auth_me_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserOut"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Update own profile / change password",
+                "operationId": "update_me_api_auth_me_put",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProfileUpdate"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/courses": {
+            "get": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "List published courses",
+                "operationId": "list_courses_api_courses_get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Q"
+                        }
+                    },
+                    {
+                        "name": "category",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Category"
+                        }
+                    },
+                    {
+                        "name": "level",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "enum": [
+                                        "Beginner",
+                                        "Intermediate",
+                                        "Advanced"
+                                    ],
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Level"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "enum": [
+                                "newest",
+                                "oldest",
+                                "title",
+                                "popular"
+                            ],
+                            "type": "string",
+                            "default": "newest",
+                            "title": "Sort"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "default": 1,
+                            "title": "Page"
+                        }
+                    },
+                    {
+                        "name": "page_size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 50,
+                            "minimum": 1,
+                            "default": 9,
+                            "title": "Page Size"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Page_CourseItem_"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/courses/categories": {
+            "get": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "Categories",
+                "operationId": "categories_api_courses_categories_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "items": {
+                                        "type": "string"
+                                    },
+                                    "type": "array",
+                                    "title": "Response Categories Api Courses Categories Get"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/courses/{course_id}": {
+            "get": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "Course details with modules and lessons",
+                "operationId": "get_course_api_courses__course_id__get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Course Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CourseDetail"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/courses/{course_id}/enroll": {
+            "post": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "Enroll the current student",
+                "operationId": "enroll_api_courses__course_id__enroll_post",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Course Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "Leave a course (progress is kept)",
+                "operationId": "unenroll_api_courses__course_id__enroll_delete",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Course Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/me/courses": {
+            "get": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "Courses the current student is enrolled in",
+                "operationId": "my_courses_api_me_courses_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "items": {
+                                        "$ref": "#/components/schemas/CourseItem"
+                                    },
+                                    "type": "array",
+                                    "title": "Response My Courses Api Me Courses Get"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/lessons/{lesson_id}": {
+            "get": {
+                "tags": [
+                    "Learning"
+                ],
+                "summary": "Get lesson content (enrolled students)",
+                "operationId": "get_lesson_api_lessons__lesson_id__get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "lesson_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Lesson Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LessonOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/lessons/{lesson_id}/complete": {
+            "post": {
+                "tags": [
+                    "Learning"
+                ],
+                "summary": "Mark a lesson completed (idempotent)",
+                "operationId": "complete_lesson_api_lessons__lesson_id__complete_post",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "lesson_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Lesson Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/assessments/{assessment_id}": {
+            "get": {
+                "tags": [
+                    "Learning"
+                ],
+                "summary": "Get quiz questions (answers hidden)",
+                "operationId": "get_assessment_api_assessments__assessment_id__get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "assessment_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Assessment Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AssessmentTake"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/assessments/{assessment_id}/submit": {
+            "post": {
+                "tags": [
+                    "Learning"
+                ],
+                "summary": "Submit quiz answers and get the graded result",
+                "operationId": "submit_assessment_api_assessments__assessment_id__submit_post",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "assessment_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Assessment Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SubmitIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SubmissionOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/submissions/{submission_id}": {
+            "get": {
+                "tags": [
+                    "Learning"
+                ],
+                "summary": "View a graded submission with answer review",
+                "operationId": "get_submission_api_submissions__submission_id__get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "submission_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Submission Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SubmissionOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/me/results": {
+            "get": {
+                "tags": [
+                    "Learning"
+                ],
+                "summary": "All of the current student's quiz results",
+                "operationId": "my_results_api_me_results_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "items": {
+                                        "$ref": "#/components/schemas/ResultBrief"
+                                    },
+                                    "type": "array",
+                                    "title": "Response My Results Api Me Results Get"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/me/progress": {
+            "get": {
+                "tags": [
+                    "Learning"
+                ],
+                "summary": "Current student's learning progress",
+                "operationId": "my_progress_api_me_progress_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProgressOut"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/courses": {
+            "get": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "List all courses (incl. drafts)",
+                "operationId": "admin_courses_api_admin_courses_get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Q"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "enum": [
+                                        "draft",
+                                        "published"
+                                    ],
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Status"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "enum": [
+                                "newest",
+                                "oldest",
+                                "title",
+                                "popular"
+                            ],
+                            "type": "string",
+                            "default": "newest",
+                            "title": "Sort"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "default": 1,
+                            "title": "Page"
+                        }
+                    },
+                    {
+                        "name": "page_size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 100,
+                            "minimum": 1,
+                            "default": 10,
+                            "title": "Page Size"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Page_CourseItem_"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Create course (admin)",
+                "operationId": "create_course_api_admin_courses_post",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CourseIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CourseDetail"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/courses/{course_id}": {
+            "get": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Admin Course",
+                "operationId": "admin_course_api_admin_courses__course_id__get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Course Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CourseDetail"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Update course (admin)",
+                "operationId": "update_course_api_admin_courses__course_id__put",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Course Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CourseIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CourseDetail"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Delete Course",
+                "operationId": "delete_course_api_admin_courses__course_id__delete",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Course Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/courses/{course_id}/modules": {
+            "post": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Create Module",
+                "operationId": "create_module_api_admin_courses__course_id__modules_post",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Course Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ModuleIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/modules/{module_id}": {
+            "put": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Update Module",
+                "operationId": "update_module_api_admin_modules__module_id__put",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "module_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Module Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ModuleIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Delete Module",
+                "operationId": "delete_module_api_admin_modules__module_id__delete",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "module_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Module Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/modules/{module_id}/lessons": {
+            "post": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Create Lesson",
+                "operationId": "create_lesson_api_admin_modules__module_id__lessons_post",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "module_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Module Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LessonIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/lessons/{lesson_id}": {
+            "get": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Admin Lesson",
+                "operationId": "admin_lesson_api_admin_lessons__lesson_id__get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "lesson_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Lesson Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Update Lesson",
+                "operationId": "update_lesson_api_admin_lessons__lesson_id__put",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "lesson_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Lesson Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LessonIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Delete Lesson",
+                "operationId": "delete_lesson_api_admin_lessons__lesson_id__delete",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "lesson_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Lesson Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/courses/{course_id}/assessments": {
+            "post": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Create Assessment",
+                "operationId": "create_assessment_api_admin_courses__course_id__assessments_post",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Course Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AssessmentIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AssessmentBrief"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/assessments/{assessment_id}": {
+            "get": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Admin Assessment",
+                "operationId": "admin_assessment_api_admin_assessments__assessment_id__get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "assessment_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Assessment Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AssessmentAdmin"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Update Assessment",
+                "operationId": "update_assessment_api_admin_assessments__assessment_id__put",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "assessment_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Assessment Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AssessmentIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AssessmentBrief"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Delete Assessment",
+                "operationId": "delete_assessment_api_admin_assessments__assessment_id__delete",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "assessment_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Assessment Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/assessments/{assessment_id}/questions": {
+            "post": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Create Question",
+                "operationId": "create_question_api_admin_assessments__assessment_id__questions_post",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "assessment_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Assessment Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/QuestionIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/questions/{question_id}": {
+            "put": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Update Question",
+                "operationId": "update_question_api_admin_questions__question_id__put",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "question_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Question Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/QuestionIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Delete Question",
+                "operationId": "delete_question_api_admin_questions__question_id__delete",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "question_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Question Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/users": {
+            "get": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "List Users",
+                "operationId": "list_users_api_admin_users_get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Q"
+                        }
+                    },
+                    {
+                        "name": "role",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "enum": [
+                                        "student",
+                                        "admin"
+                                    ],
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Role"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "default": 1,
+                            "title": "Page"
+                        }
+                    },
+                    {
+                        "name": "page_size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 100,
+                            "minimum": 1,
+                            "default": 10,
+                            "title": "Page Size"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Page_UserOut_"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/users/{user_id}": {
+            "put": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Change a user's name, role or active status",
+                "operationId": "update_user_api_admin_users__user_id__put",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "User Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminUserUpdate"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/enrollments": {
+            "get": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "List Enrollments",
+                "operationId": "list_enrollments_api_admin_enrollments_get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "integer"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Course Id"
+                        }
+                    },
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "integer"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "User Id"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "default": 1,
+                            "title": "Page"
+                        }
+                    },
+                    {
+                        "name": "page_size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 100,
+                            "minimum": 1,
+                            "default": 10,
+                            "title": "Page Size"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Page_EnrollmentOut_"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Admin Enroll",
+                "operationId": "admin_enroll_api_admin_enrollments_post",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminEnrollIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/enrollments/{enrollment_id}": {
+            "delete": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Admin Unenroll",
+                "operationId": "admin_unenroll_api_admin_enrollments__enrollment_id__delete",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "enrollment_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Enrollment Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/analytics": {
+            "get": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Platform analytics",
+                "operationId": "analytics_api_admin_analytics_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AnalyticsOut"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/modules/{module_id}/move": {
+            "post": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Move a module up or down within its course",
+                "operationId": "move_module_api_admin_modules__module_id__move_post",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "module_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Module Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MoveIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/lessons/{lesson_id}/move": {
+            "post": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Move a lesson up or down within its module",
+                "operationId": "move_lesson_api_admin_lessons__lesson_id__move_post",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "lesson_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Lesson Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MoveIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/questions/{question_id}/move": {
+            "post": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Move a question up or down within its quiz",
+                "operationId": "move_question_api_admin_questions__question_id__move_post",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "question_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Question Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MoveIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/users/{user_id}/activity": {
+            "get": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "One student's courses, progress and quiz results",
+                "operationId": "user_activity_api_admin_users__user_id__activity_get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "User Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StudentActivity"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/courses/{course_id}/report": {
+            "get": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Per-course learning report",
+                "operationId": "course_report_api_admin_courses__course_id__report_get",
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Course Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CourseReport"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/health": {
+            "get": {
+                "tags": [
+                    "System"
+                ],
+                "summary": "Health",
+                "operationId": "health_api_health_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "AdminEnrollIn": {
+                "properties": {
+                    "user_id": {
+                        "type": "integer",
+                        "title": "User Id"
+                    },
+                    "course_id": {
+                        "type": "integer",
+                        "title": "Course Id"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "user_id",
+                    "course_id"
+                ],
+                "title": "AdminEnrollIn"
+            },
+            "AdminUserUpdate": {
+                "properties": {
+                    "name": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 120,
+                                "minLength": 2
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name"
+                    },
+                    "role": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "student",
+                                    "admin"
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Role"
+                    },
+                    "is_active": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Is Active"
+                    }
+                },
+                "type": "object",
+                "title": "AdminUserUpdate"
+            },
+            "AnalyticsOut": {
+                "properties": {
+                    "active_learners": {
+                        "type": "integer",
+                        "title": "Active Learners"
+                    },
+                    "total_users": {
+                        "type": "integer",
+                        "title": "Total Users"
+                    },
+                    "published_courses": {
+                        "type": "integer",
+                        "title": "Published Courses"
+                    },
+                    "draft_courses": {
+                        "type": "integer",
+                        "title": "Draft Courses"
+                    },
+                    "total_enrollments": {
+                        "type": "integer",
+                        "title": "Total Enrollments"
+                    },
+                    "quizzes_submitted": {
+                        "type": "integer",
+                        "title": "Quizzes Submitted"
+                    },
+                    "average_score": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Average Score"
+                    },
+                    "pass_rate": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Pass Rate"
+                    },
+                    "lessons_completed": {
+                        "type": "integer",
+                        "title": "Lessons Completed"
+                    },
+                    "top_courses": {
+                        "items": {
+                            "$ref": "#/components/schemas/TopCourse"
+                        },
+                        "type": "array",
+                        "title": "Top Courses"
+                    },
+                    "recent_courses": {
+                        "items": {
+                            "$ref": "#/components/schemas/CourseItem"
+                        },
+                        "type": "array",
+                        "title": "Recent Courses"
+                    },
+                    "recent_signups": {
+                        "items": {
+                            "$ref": "#/components/schemas/UserOut"
+                        },
+                        "type": "array",
+                        "title": "Recent Signups"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "active_learners",
+                    "total_users",
+                    "published_courses",
+                    "draft_courses",
+                    "total_enrollments",
+                    "quizzes_submitted",
+                    "average_score",
+                    "pass_rate",
+                    "lessons_completed",
+                    "top_courses",
+                    "recent_courses",
+                    "recent_signups"
+                ],
+                "title": "AnalyticsOut"
+            },
+            "AnswerIn": {
+                "properties": {
+                    "question_id": {
+                        "type": "integer",
+                        "title": "Question Id"
+                    },
+                    "selected_index": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Selected Index"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "question_id"
+                ],
+                "title": "AnswerIn"
+            },
+            "AssessmentAdmin": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "description": {
+                        "type": "string",
+                        "title": "Description",
+                        "default": ""
+                    },
+                    "total_marks": {
+                        "type": "integer",
+                        "title": "Total Marks"
+                    },
+                    "pass_percentage": {
+                        "type": "integer",
+                        "title": "Pass Percentage"
+                    },
+                    "is_published": {
+                        "type": "boolean",
+                        "title": "Is Published"
+                    },
+                    "question_count": {
+                        "type": "integer",
+                        "title": "Question Count"
+                    },
+                    "attempts": {
+                        "type": "integer",
+                        "title": "Attempts",
+                        "default": 0
+                    },
+                    "best_percentage": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Best Percentage"
+                    },
+                    "passed": {
+                        "type": "boolean",
+                        "title": "Passed",
+                        "default": false
+                    },
+                    "course_id": {
+                        "type": "integer",
+                        "title": "Course Id"
+                    },
+                    "questions": {
+                        "items": {
+                            "$ref": "#/components/schemas/QuestionAdmin"
+                        },
+                        "type": "array",
+                        "title": "Questions"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "title",
+                    "total_marks",
+                    "pass_percentage",
+                    "is_published",
+                    "question_count",
+                    "course_id",
+                    "questions"
+                ],
+                "title": "AssessmentAdmin"
+            },
+            "AssessmentBrief": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "description": {
+                        "type": "string",
+                        "title": "Description",
+                        "default": ""
+                    },
+                    "total_marks": {
+                        "type": "integer",
+                        "title": "Total Marks"
+                    },
+                    "pass_percentage": {
+                        "type": "integer",
+                        "title": "Pass Percentage"
+                    },
+                    "is_published": {
+                        "type": "boolean",
+                        "title": "Is Published"
+                    },
+                    "question_count": {
+                        "type": "integer",
+                        "title": "Question Count"
+                    },
+                    "attempts": {
+                        "type": "integer",
+                        "title": "Attempts",
+                        "default": 0
+                    },
+                    "best_percentage": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Best Percentage"
+                    },
+                    "passed": {
+                        "type": "boolean",
+                        "title": "Passed",
+                        "default": false
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "title",
+                    "total_marks",
+                    "pass_percentage",
+                    "is_published",
+                    "question_count"
+                ],
+                "title": "AssessmentBrief"
+            },
+            "AssessmentIn": {
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "minLength": 3,
+                        "title": "Title"
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 2000,
+                        "title": "Description",
+                        "default": ""
+                    },
+                    "pass_percentage": {
+                        "type": "integer",
+                        "maximum": 100.0,
+                        "minimum": 1.0,
+                        "title": "Pass Percentage",
+                        "default": 60
+                    },
+                    "is_published": {
+                        "type": "boolean",
+                        "title": "Is Published",
+                        "default": false
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "title"
+                ],
+                "title": "AssessmentIn"
+            },
+            "AssessmentTake": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "course_id": {
+                        "type": "integer",
+                        "title": "Course Id"
+                    },
+                    "course_title": {
+                        "type": "string",
+                        "title": "Course Title"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "description": {
+                        "type": "string",
+                        "title": "Description"
+                    },
+                    "total_marks": {
+                        "type": "integer",
+                        "title": "Total Marks"
+                    },
+                    "pass_percentage": {
+                        "type": "integer",
+                        "title": "Pass Percentage"
+                    },
+                    "questions": {
+                        "items": {
+                            "$ref": "#/components/schemas/QuestionPublic"
+                        },
+                        "type": "array",
+                        "title": "Questions"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "course_id",
+                    "course_title",
+                    "title",
+                    "description",
+                    "total_marks",
+                    "pass_percentage",
+                    "questions"
+                ],
+                "title": "AssessmentTake"
+            },
+            "Body_token_form_api_auth_token_post": {
+                "properties": {
+                    "grant_type": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "pattern": "password"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Grant Type"
+                    },
+                    "username": {
+                        "type": "string",
+                        "title": "Username"
+                    },
+                    "password": {
+                        "type": "string",
+                        "title": "Password"
+                    },
+                    "scope": {
+                        "type": "string",
+                        "title": "Scope",
+                        "default": ""
+                    },
+                    "client_id": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Client Id"
+                    },
+                    "client_secret": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Client Secret"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "username",
+                    "password"
+                ],
+                "title": "Body_token_form_api_auth_token_post"
+            },
+            "CourseDetail": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "description": {
+                        "type": "string",
+                        "title": "Description"
+                    },
+                    "category": {
+                        "type": "string",
+                        "title": "Category"
+                    },
+                    "level": {
+                        "type": "string",
+                        "title": "Level"
+                    },
+                    "status": {
+                        "type": "string",
+                        "title": "Status"
+                    },
+                    "module_count": {
+                        "type": "integer",
+                        "title": "Module Count"
+                    },
+                    "total_lessons": {
+                        "type": "integer",
+                        "title": "Total Lessons"
+                    },
+                    "completed_lessons": {
+                        "type": "integer",
+                        "title": "Completed Lessons"
+                    },
+                    "progress_percent": {
+                        "type": "integer",
+                        "title": "Progress Percent"
+                    },
+                    "enrollment_count": {
+                        "type": "integer",
+                        "title": "Enrollment Count"
+                    },
+                    "enrolled": {
+                        "type": "boolean",
+                        "title": "Enrolled"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    },
+                    "modules": {
+                        "items": {
+                            "$ref": "#/components/schemas/ModuleOut"
+                        },
+                        "type": "array",
+                        "title": "Modules"
+                    },
+                    "assessments": {
+                        "items": {
+                            "$ref": "#/components/schemas/AssessmentBrief"
+                        },
+                        "type": "array",
+                        "title": "Assessments"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "title",
+                    "description",
+                    "category",
+                    "level",
+                    "status",
+                    "module_count",
+                    "total_lessons",
+                    "completed_lessons",
+                    "progress_percent",
+                    "enrollment_count",
+                    "enrolled",
+                    "created_at",
+                    "modules",
+                    "assessments"
+                ],
+                "title": "CourseDetail"
+            },
+            "CourseIn": {
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "minLength": 3,
+                        "title": "Title"
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 5000,
+                        "title": "Description",
+                        "default": ""
+                    },
+                    "category": {
+                        "type": "string",
+                        "maxLength": 80,
+                        "minLength": 1,
+                        "title": "Category",
+                        "default": "General"
+                    },
+                    "level": {
+                        "type": "string",
+                        "enum": [
+                            "Beginner",
+                            "Intermediate",
+                            "Advanced"
+                        ],
+                        "title": "Level",
+                        "default": "Beginner"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "draft",
+                            "published"
+                        ],
+                        "title": "Status",
+                        "default": "draft"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "title"
+                ],
+                "title": "CourseIn"
+            },
+            "CourseItem": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "description": {
+                        "type": "string",
+                        "title": "Description"
+                    },
+                    "category": {
+                        "type": "string",
+                        "title": "Category"
+                    },
+                    "level": {
+                        "type": "string",
+                        "title": "Level"
+                    },
+                    "status": {
+                        "type": "string",
+                        "title": "Status"
+                    },
+                    "module_count": {
+                        "type": "integer",
+                        "title": "Module Count"
+                    },
+                    "total_lessons": {
+                        "type": "integer",
+                        "title": "Total Lessons"
+                    },
+                    "completed_lessons": {
+                        "type": "integer",
+                        "title": "Completed Lessons"
+                    },
+                    "progress_percent": {
+                        "type": "integer",
+                        "title": "Progress Percent"
+                    },
+                    "enrollment_count": {
+                        "type": "integer",
+                        "title": "Enrollment Count"
+                    },
+                    "enrolled": {
+                        "type": "boolean",
+                        "title": "Enrolled"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "title",
+                    "description",
+                    "category",
+                    "level",
+                    "status",
+                    "module_count",
+                    "total_lessons",
+                    "completed_lessons",
+                    "progress_percent",
+                    "enrollment_count",
+                    "enrolled",
+                    "created_at"
+                ],
+                "title": "CourseItem"
+            },
+            "CourseProgress": {
+                "properties": {
+                    "course_id": {
+                        "type": "integer",
+                        "title": "Course Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "total_lessons": {
+                        "type": "integer",
+                        "title": "Total Lessons"
+                    },
+                    "completed_lessons": {
+                        "type": "integer",
+                        "title": "Completed Lessons"
+                    },
+                    "percent": {
+                        "type": "integer",
+                        "title": "Percent"
+                    },
+                    "next_lesson_id": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Next Lesson Id"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "course_id",
+                    "title",
+                    "total_lessons",
+                    "completed_lessons",
+                    "percent",
+                    "next_lesson_id"
+                ],
+                "title": "CourseProgress"
+            },
+            "CourseReport": {
+                "properties": {
+                    "course_id": {
+                        "type": "integer",
+                        "title": "Course Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "enrollments": {
+                        "type": "integer",
+                        "title": "Enrollments"
+                    },
+                    "total_lessons": {
+                        "type": "integer",
+                        "title": "Total Lessons"
+                    },
+                    "average_progress": {
+                        "type": "integer",
+                        "title": "Average Progress"
+                    },
+                    "completion_rate": {
+                        "type": "integer",
+                        "title": "Completion Rate"
+                    },
+                    "lessons": {
+                        "items": {
+                            "$ref": "#/components/schemas/LessonReportRow"
+                        },
+                        "type": "array",
+                        "title": "Lessons"
+                    },
+                    "quizzes": {
+                        "items": {
+                            "$ref": "#/components/schemas/QuizReportRow"
+                        },
+                        "type": "array",
+                        "title": "Quizzes"
+                    },
+                    "learners": {
+                        "items": {
+                            "$ref": "#/components/schemas/LearnerReportRow"
+                        },
+                        "type": "array",
+                        "title": "Learners"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "course_id",
+                    "title",
+                    "enrollments",
+                    "total_lessons",
+                    "average_progress",
+                    "completion_rate",
+                    "lessons",
+                    "quizzes",
+                    "learners"
+                ],
+                "title": "CourseReport"
+            },
+            "EnrollmentOut": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "user_id": {
+                        "type": "integer",
+                        "title": "User Id"
+                    },
+                    "user_name": {
+                        "type": "string",
+                        "title": "User Name"
+                    },
+                    "user_email": {
+                        "type": "string",
+                        "title": "User Email"
+                    },
+                    "course_id": {
+                        "type": "integer",
+                        "title": "Course Id"
+                    },
+                    "course_title": {
+                        "type": "string",
+                        "title": "Course Title"
+                    },
+                    "enrolled_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Enrolled At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "user_id",
+                    "user_name",
+                    "user_email",
+                    "course_id",
+                    "course_title",
+                    "enrolled_at"
+                ],
+                "title": "EnrollmentOut"
+            },
+            "HTTPValidationError": {
+                "properties": {
+                    "detail": {
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        },
+                        "type": "array",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "title": "HTTPValidationError"
+            },
+            "LearnerReportRow": {
+                "properties": {
+                    "user_id": {
+                        "type": "integer",
+                        "title": "User Id"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "email": {
+                        "type": "string",
+                        "title": "Email"
+                    },
+                    "completed_lessons": {
+                        "type": "integer",
+                        "title": "Completed Lessons"
+                    },
+                    "percent": {
+                        "type": "integer",
+                        "title": "Percent"
+                    },
+                    "best_quiz_average": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Best Quiz Average"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "user_id",
+                    "name",
+                    "email",
+                    "completed_lessons",
+                    "percent",
+                    "best_quiz_average"
+                ],
+                "title": "LearnerReportRow"
+            },
+            "LessonBrief": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "content_type": {
+                        "type": "string",
+                        "title": "Content Type"
+                    },
+                    "duration_minutes": {
+                        "type": "integer",
+                        "title": "Duration Minutes"
+                    },
+                    "sequence": {
+                        "type": "integer",
+                        "title": "Sequence"
+                    },
+                    "completed": {
+                        "type": "boolean",
+                        "title": "Completed",
+                        "default": false
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "title",
+                    "content_type",
+                    "duration_minutes",
+                    "sequence"
+                ],
+                "title": "LessonBrief"
+            },
+            "LessonIn": {
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "minLength": 2,
+                        "title": "Title"
+                    },
+                    "content_type": {
+                        "type": "string",
+                        "enum": [
+                            "text",
+                            "video",
+                            "link"
+                        ],
+                        "title": "Content Type",
+                        "default": "text"
+                    },
+                    "content_url": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 1000
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Content Url"
+                    },
+                    "content_text": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 50000
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Content Text"
+                    },
+                    "duration_minutes": {
+                        "type": "integer",
+                        "maximum": 600.0,
+                        "minimum": 0.0,
+                        "title": "Duration Minutes",
+                        "default": 5
+                    },
+                    "sequence": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "minimum": 1.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Sequence"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "title"
+                ],
+                "title": "LessonIn"
+            },
+            "LessonOut": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "content_type": {
+                        "type": "string",
+                        "title": "Content Type"
+                    },
+                    "content_url": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Content Url"
+                    },
+                    "content_text": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Content Text"
+                    },
+                    "duration_minutes": {
+                        "type": "integer",
+                        "title": "Duration Minutes"
+                    },
+                    "course_id": {
+                        "type": "integer",
+                        "title": "Course Id"
+                    },
+                    "course_title": {
+                        "type": "string",
+                        "title": "Course Title"
+                    },
+                    "module_title": {
+                        "type": "string",
+                        "title": "Module Title"
+                    },
+                    "completed": {
+                        "type": "boolean",
+                        "title": "Completed"
+                    },
+                    "prev_lesson_id": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Prev Lesson Id"
+                    },
+                    "next_lesson_id": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Next Lesson Id"
+                    },
+                    "position": {
+                        "type": "integer",
+                        "title": "Position"
+                    },
+                    "total_lessons": {
+                        "type": "integer",
+                        "title": "Total Lessons"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "title",
+                    "content_type",
+                    "content_url",
+                    "content_text",
+                    "duration_minutes",
+                    "course_id",
+                    "course_title",
+                    "module_title",
+                    "completed",
+                    "prev_lesson_id",
+                    "next_lesson_id",
+                    "position",
+                    "total_lessons"
+                ],
+                "title": "LessonOut"
+            },
+            "LessonReportRow": {
+                "properties": {
+                    "lesson_id": {
+                        "type": "integer",
+                        "title": "Lesson Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "module_title": {
+                        "type": "string",
+                        "title": "Module Title"
+                    },
+                    "completed_count": {
+                        "type": "integer",
+                        "title": "Completed Count"
+                    },
+                    "percent": {
+                        "type": "integer",
+                        "title": "Percent"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "lesson_id",
+                    "title",
+                    "module_title",
+                    "completed_count",
+                    "percent"
+                ],
+                "title": "LessonReportRow"
+            },
+            "LoginIn": {
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "title": "Email"
+                    },
+                    "password": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "title": "Password"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "email",
+                    "password"
+                ],
+                "title": "LoginIn"
+            },
+            "ModuleIn": {
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "minLength": 2,
+                        "title": "Title"
+                    },
+                    "sequence": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "minimum": 1.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Sequence"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "title"
+                ],
+                "title": "ModuleIn"
+            },
+            "ModuleOut": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "sequence": {
+                        "type": "integer",
+                        "title": "Sequence"
+                    },
+                    "lessons": {
+                        "items": {
+                            "$ref": "#/components/schemas/LessonBrief"
+                        },
+                        "type": "array",
+                        "title": "Lessons"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "title",
+                    "sequence",
+                    "lessons"
+                ],
+                "title": "ModuleOut"
+            },
+            "MoveIn": {
+                "properties": {
+                    "direction": {
+                        "type": "string",
+                        "enum": [
+                            "up",
+                            "down"
+                        ],
+                        "title": "Direction"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "direction"
+                ],
+                "title": "MoveIn"
+            },
+            "Page_CourseItem_": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/CourseItem"
+                        },
+                        "type": "array",
+                        "title": "Items"
+                    },
+                    "total": {
+                        "type": "integer",
+                        "title": "Total"
+                    },
+                    "page": {
+                        "type": "integer",
+                        "title": "Page"
+                    },
+                    "page_size": {
+                        "type": "integer",
+                        "title": "Page Size"
+                    },
+                    "pages": {
+                        "type": "integer",
+                        "title": "Pages"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "items",
+                    "total",
+                    "page",
+                    "page_size",
+                    "pages"
+                ],
+                "title": "Page[CourseItem]"
+            },
+            "Page_EnrollmentOut_": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/EnrollmentOut"
+                        },
+                        "type": "array",
+                        "title": "Items"
+                    },
+                    "total": {
+                        "type": "integer",
+                        "title": "Total"
+                    },
+                    "page": {
+                        "type": "integer",
+                        "title": "Page"
+                    },
+                    "page_size": {
+                        "type": "integer",
+                        "title": "Page Size"
+                    },
+                    "pages": {
+                        "type": "integer",
+                        "title": "Pages"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "items",
+                    "total",
+                    "page",
+                    "page_size",
+                    "pages"
+                ],
+                "title": "Page[EnrollmentOut]"
+            },
+            "Page_UserOut_": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/UserOut"
+                        },
+                        "type": "array",
+                        "title": "Items"
+                    },
+                    "total": {
+                        "type": "integer",
+                        "title": "Total"
+                    },
+                    "page": {
+                        "type": "integer",
+                        "title": "Page"
+                    },
+                    "page_size": {
+                        "type": "integer",
+                        "title": "Page Size"
+                    },
+                    "pages": {
+                        "type": "integer",
+                        "title": "Pages"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "items",
+                    "total",
+                    "page",
+                    "page_size",
+                    "pages"
+                ],
+                "title": "Page[UserOut]"
+            },
+            "ProfileUpdate": {
+                "properties": {
+                    "name": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 120,
+                                "minLength": 2
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name"
+                    },
+                    "current_password": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Current Password"
+                    },
+                    "new_password": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "New Password"
+                    }
+                },
+                "type": "object",
+                "title": "ProfileUpdate"
+            },
+            "ProgressOut": {
+                "properties": {
+                    "enrolled_courses": {
+                        "type": "integer",
+                        "title": "Enrolled Courses"
+                    },
+                    "completed_lessons": {
+                        "type": "integer",
+                        "title": "Completed Lessons"
+                    },
+                    "overall_percent": {
+                        "type": "integer",
+                        "title": "Overall Percent"
+                    },
+                    "quizzes_taken": {
+                        "type": "integer",
+                        "title": "Quizzes Taken"
+                    },
+                    "average_score": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Average Score"
+                    },
+                    "courses": {
+                        "items": {
+                            "$ref": "#/components/schemas/CourseProgress"
+                        },
+                        "type": "array",
+                        "title": "Courses"
+                    },
+                    "upcoming": {
+                        "items": {
+                            "$ref": "#/components/schemas/UpcomingItem"
+                        },
+                        "type": "array",
+                        "title": "Upcoming"
+                    },
+                    "recent_results": {
+                        "items": {
+                            "$ref": "#/components/schemas/ResultBrief"
+                        },
+                        "type": "array",
+                        "title": "Recent Results"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "enrolled_courses",
+                    "completed_lessons",
+                    "overall_percent",
+                    "quizzes_taken",
+                    "average_score",
+                    "courses",
+                    "upcoming",
+                    "recent_results"
+                ],
+                "title": "ProgressOut"
+            },
+            "QuestionAdmin": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "question_text": {
+                        "type": "string",
+                        "title": "Question Text"
+                    },
+                    "question_type": {
+                        "type": "string",
+                        "title": "Question Type"
+                    },
+                    "options": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Options"
+                    },
+                    "marks": {
+                        "type": "integer",
+                        "title": "Marks"
+                    },
+                    "correct_index": {
+                        "type": "integer",
+                        "title": "Correct Index"
+                    },
+                    "sequence": {
+                        "type": "integer",
+                        "title": "Sequence"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "question_text",
+                    "question_type",
+                    "options",
+                    "marks",
+                    "correct_index",
+                    "sequence"
+                ],
+                "title": "QuestionAdmin"
+            },
+            "QuestionIn": {
+                "properties": {
+                    "question_text": {
+                        "type": "string",
+                        "maxLength": 2000,
+                        "minLength": 3,
+                        "title": "Question Text"
+                    },
+                    "question_type": {
+                        "type": "string",
+                        "enum": [
+                            "single",
+                            "true_false"
+                        ],
+                        "title": "Question Type",
+                        "default": "single"
+                    },
+                    "options": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Options"
+                    },
+                    "correct_index": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Correct Index"
+                    },
+                    "marks": {
+                        "type": "integer",
+                        "maximum": 100.0,
+                        "minimum": 1.0,
+                        "title": "Marks",
+                        "default": 1
+                    },
+                    "sequence": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "minimum": 1.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Sequence"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "question_text",
+                    "correct_index"
+                ],
+                "title": "QuestionIn"
+            },
+            "QuestionPublic": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "question_text": {
+                        "type": "string",
+                        "title": "Question Text"
+                    },
+                    "question_type": {
+                        "type": "string",
+                        "title": "Question Type"
+                    },
+                    "options": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Options"
+                    },
+                    "marks": {
+                        "type": "integer",
+                        "title": "Marks"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "question_text",
+                    "question_type",
+                    "options",
+                    "marks"
+                ],
+                "title": "QuestionPublic"
+            },
+            "QuestionReportRow": {
+                "properties": {
+                    "question_id": {
+                        "type": "integer",
+                        "title": "Question Id"
+                    },
+                    "question_text": {
+                        "type": "string",
+                        "title": "Question Text"
+                    },
+                    "attempts": {
+                        "type": "integer",
+                        "title": "Attempts"
+                    },
+                    "correct_percent": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Correct Percent"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "question_id",
+                    "question_text",
+                    "attempts",
+                    "correct_percent"
+                ],
+                "title": "QuestionReportRow"
+            },
+            "QuizReportRow": {
+                "properties": {
+                    "assessment_id": {
+                        "type": "integer",
+                        "title": "Assessment Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "attempts": {
+                        "type": "integer",
+                        "title": "Attempts"
+                    },
+                    "average_percentage": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Average Percentage"
+                    },
+                    "pass_rate": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Pass Rate"
+                    },
+                    "questions": {
+                        "items": {
+                            "$ref": "#/components/schemas/QuestionReportRow"
+                        },
+                        "type": "array",
+                        "title": "Questions"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "assessment_id",
+                    "title",
+                    "attempts",
+                    "average_percentage",
+                    "pass_rate",
+                    "questions"
+                ],
+                "title": "QuizReportRow"
+            },
+            "RegisterIn": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "minLength": 2,
+                        "title": "Name"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "title": "Email"
+                    },
+                    "password": {
+                        "type": "string",
+                        "title": "Password"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name",
+                    "email",
+                    "password"
+                ],
+                "title": "RegisterIn"
+            },
+            "ResultBrief": {
+                "properties": {
+                    "submission_id": {
+                        "type": "integer",
+                        "title": "Submission Id"
+                    },
+                    "assessment_id": {
+                        "type": "integer",
+                        "title": "Assessment Id"
+                    },
+                    "assessment_title": {
+                        "type": "string",
+                        "title": "Assessment Title"
+                    },
+                    "course_title": {
+                        "type": "string",
+                        "title": "Course Title"
+                    },
+                    "percentage": {
+                        "type": "number",
+                        "title": "Percentage"
+                    },
+                    "passed": {
+                        "type": "boolean",
+                        "title": "Passed"
+                    },
+                    "submitted_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Submitted At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "submission_id",
+                    "assessment_id",
+                    "assessment_title",
+                    "course_title",
+                    "percentage",
+                    "passed",
+                    "submitted_at"
+                ],
+                "title": "ResultBrief"
+            },
+            "ReviewItem": {
+                "properties": {
+                    "question_id": {
+                        "type": "integer",
+                        "title": "Question Id"
+                    },
+                    "question_text": {
+                        "type": "string",
+                        "title": "Question Text"
+                    },
+                    "options": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Options"
+                    },
+                    "selected_index": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Selected Index"
+                    },
+                    "correct_index": {
+                        "type": "integer",
+                        "title": "Correct Index"
+                    },
+                    "is_correct": {
+                        "type": "boolean",
+                        "title": "Is Correct"
+                    },
+                    "marks": {
+                        "type": "integer",
+                        "title": "Marks"
+                    },
+                    "awarded": {
+                        "type": "integer",
+                        "title": "Awarded"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "question_id",
+                    "question_text",
+                    "options",
+                    "selected_index",
+                    "correct_index",
+                    "is_correct",
+                    "marks",
+                    "awarded"
+                ],
+                "title": "ReviewItem"
+            },
+            "StudentActivity": {
+                "properties": {
+                    "user": {
+                        "$ref": "#/components/schemas/UserOut"
+                    },
+                    "enrolled_courses": {
+                        "type": "integer",
+                        "title": "Enrolled Courses"
+                    },
+                    "lessons_completed": {
+                        "type": "integer",
+                        "title": "Lessons Completed"
+                    },
+                    "quizzes_taken": {
+                        "type": "integer",
+                        "title": "Quizzes Taken"
+                    },
+                    "average_score": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Average Score"
+                    },
+                    "courses": {
+                        "items": {
+                            "$ref": "#/components/schemas/StudentCourseRow"
+                        },
+                        "type": "array",
+                        "title": "Courses"
+                    },
+                    "results": {
+                        "items": {
+                            "$ref": "#/components/schemas/ResultBrief"
+                        },
+                        "type": "array",
+                        "title": "Results"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "user",
+                    "enrolled_courses",
+                    "lessons_completed",
+                    "quizzes_taken",
+                    "average_score",
+                    "courses",
+                    "results"
+                ],
+                "title": "StudentActivity"
+            },
+            "StudentCourseRow": {
+                "properties": {
+                    "course_id": {
+                        "type": "integer",
+                        "title": "Course Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "status": {
+                        "type": "string",
+                        "title": "Status"
+                    },
+                    "enrolled_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Enrolled At"
+                    },
+                    "total_lessons": {
+                        "type": "integer",
+                        "title": "Total Lessons"
+                    },
+                    "completed_lessons": {
+                        "type": "integer",
+                        "title": "Completed Lessons"
+                    },
+                    "percent": {
+                        "type": "integer",
+                        "title": "Percent"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "course_id",
+                    "title",
+                    "status",
+                    "enrolled_at",
+                    "total_lessons",
+                    "completed_lessons",
+                    "percent"
+                ],
+                "title": "StudentCourseRow"
+            },
+            "SubmissionOut": {
+                "properties": {
+                    "submission_id": {
+                        "type": "integer",
+                        "title": "Submission Id"
+                    },
+                    "assessment_id": {
+                        "type": "integer",
+                        "title": "Assessment Id"
+                    },
+                    "assessment_title": {
+                        "type": "string",
+                        "title": "Assessment Title"
+                    },
+                    "course_id": {
+                        "type": "integer",
+                        "title": "Course Id"
+                    },
+                    "score": {
+                        "type": "integer",
+                        "title": "Score"
+                    },
+                    "total_marks": {
+                        "type": "integer",
+                        "title": "Total Marks"
+                    },
+                    "percentage": {
+                        "type": "number",
+                        "title": "Percentage"
+                    },
+                    "passed": {
+                        "type": "boolean",
+                        "title": "Passed"
+                    },
+                    "pass_percentage": {
+                        "type": "integer",
+                        "title": "Pass Percentage"
+                    },
+                    "submitted_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Submitted At"
+                    },
+                    "review": {
+                        "items": {
+                            "$ref": "#/components/schemas/ReviewItem"
+                        },
+                        "type": "array",
+                        "title": "Review"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "submission_id",
+                    "assessment_id",
+                    "assessment_title",
+                    "course_id",
+                    "score",
+                    "total_marks",
+                    "percentage",
+                    "passed",
+                    "pass_percentage",
+                    "submitted_at",
+                    "review"
+                ],
+                "title": "SubmissionOut"
+            },
+            "SubmitIn": {
+                "properties": {
+                    "answers": {
+                        "items": {
+                            "$ref": "#/components/schemas/AnswerIn"
+                        },
+                        "type": "array",
+                        "maxItems": 200,
+                        "title": "Answers"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "answers"
+                ],
+                "title": "SubmitIn"
+            },
+            "TokenOut": {
+                "properties": {
+                    "access_token": {
+                        "type": "string",
+                        "title": "Access Token"
+                    },
+                    "token_type": {
+                        "type": "string",
+                        "title": "Token Type",
+                        "default": "bearer"
+                    },
+                    "expires_in": {
+                        "type": "integer",
+                        "title": "Expires In"
+                    },
+                    "user": {
+                        "$ref": "#/components/schemas/UserOut"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "access_token",
+                    "expires_in",
+                    "user"
+                ],
+                "title": "TokenOut"
+            },
+            "TopCourse": {
+                "properties": {
+                    "course_id": {
+                        "type": "integer",
+                        "title": "Course Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "enrollments": {
+                        "type": "integer",
+                        "title": "Enrollments"
+                    },
+                    "completion_percent": {
+                        "type": "integer",
+                        "title": "Completion Percent"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "course_id",
+                    "title",
+                    "enrollments",
+                    "completion_percent"
+                ],
+                "title": "TopCourse"
+            },
+            "UpcomingItem": {
+                "properties": {
+                    "kind": {
+                        "type": "string",
+                        "title": "Kind"
+                    },
+                    "assessment_id": {
+                        "type": "integer",
+                        "title": "Assessment Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "course_id": {
+                        "type": "integer",
+                        "title": "Course Id"
+                    },
+                    "course_title": {
+                        "type": "string",
+                        "title": "Course Title"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "kind",
+                    "assessment_id",
+                    "title",
+                    "course_id",
+                    "course_title"
+                ],
+                "title": "UpcomingItem"
+            },
+            "UserOut": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "email": {
+                        "type": "string",
+                        "title": "Email"
+                    },
+                    "role": {
+                        "type": "string",
+                        "title": "Role"
+                    },
+                    "is_active": {
+                        "type": "boolean",
+                        "title": "Is Active"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "name",
+                    "email",
+                    "role",
+                    "is_active",
+                    "created_at"
+                ],
+                "title": "UserOut"
+            },
+            "ValidationError": {
+                "properties": {
+                    "loc": {
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Location"
+                    },
+                    "msg": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Error Type"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "title": "ValidationError"
+            }
+        },
+        "securitySchemes": {
+            "OAuth2PasswordBearer": {
+                "type": "oauth2",
+                "flows": {
+                    "password": {
+                        "scopes": {},
+                        "tokenUrl": "/api/auth/token"
+                    }
+                }
+            }
+        }
+    }
+}
